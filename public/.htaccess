@@ -1,0 +1,18 @@
+# Block access to sitemap.xml
+<Files "sitemap.xml">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Add noindex headers for sitemap.xml
+<Files "sitemap.xml">
+    Header set X-Robots-Tag "noindex, nofollow"
+</Files>
+
+# Prevent directory listing
+Options -Indexes
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block" 

@@ -1,0 +1,849 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Font Classes */
+.font-elegant {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-modern {
+  font-family: 'Poppins', sans-serif;
+}
+
+.font-clean {
+  font-family: 'Source Sans Pro', sans-serif;
+}
+
+.font-primary {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Responsive Design Utilities */
+@layer utilities {
+  /* Mobile-first responsive text sizes */
+  .text-responsive-xs {
+    @apply text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl;
+  }
+  
+  .text-responsive-sm {
+    @apply text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl;
+  }
+  
+  .text-responsive-base {
+    @apply text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl;
+  }
+  
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl;
+  }
+  
+  .text-responsive-xl {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl;
+  }
+  
+  .text-responsive-2xl {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl;
+  }
+  
+  .text-responsive-3xl {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl;
+  }
+  
+  /* Responsive spacing */
+  .section-padding {
+    @apply px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20;
+  }
+  
+  .container-padding {
+    @apply px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16;
+  }
+  
+  /* Responsive grid layouts */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+  
+  .grid-responsive-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3;
+  }
+  
+  .grid-responsive-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5;
+  }
+  
+  /* Responsive flex layouts */
+  .flex-responsive {
+    @apply flex flex-col sm:flex-row;
+  }
+  
+  .flex-responsive-center {
+    @apply flex flex-col sm:flex-row items-center;
+  }
+  
+  .flex-responsive-between {
+    @apply flex flex-col sm:flex-row items-center justify-between;
+  }
+  
+  /* Responsive margins and padding */
+  .space-responsive {
+    @apply space-y-4 sm:space-y-6 md:space-y-8 lg:space-y-10;
+  }
+  
+  .space-responsive-x {
+    @apply space-x-4 sm:space-x-6 md:space-x-8 lg:space-x-10;
+  }
+  
+  /* Responsive image sizing */
+  .img-responsive {
+    @apply w-full h-auto object-cover;
+  }
+  
+  .img-responsive-square {
+    @apply w-full aspect-square object-cover;
+  }
+  
+  /* Responsive button sizes */
+  .btn-responsive {
+    @apply px-4 py-2 sm:px-6 sm:py-3 md:px-8 md:py-4 text-sm sm:text-base md:text-lg;
+  }
+  
+  .btn-responsive-lg {
+    @apply px-6 py-3 sm:px-8 sm:py-4 md:px-10 md:py-5 text-base sm:text-lg md:text-xl;
+  }
+  
+  /* Responsive card layouts */
+  .card-responsive {
+    @apply p-4 sm:p-6 md:p-8 lg:p-10;
+  }
+  
+  /* Responsive navigation */
+  .nav-responsive {
+    @apply hidden lg:flex;
+  }
+  
+  .nav-mobile {
+    @apply lg:hidden;
+  }
+  
+  /* Responsive hero sections */
+  .hero-responsive {
+    @apply min-h-screen flex flex-col justify-center items-center text-center px-4 sm:px-6 md:px-8 lg:px-12;
+  }
+  
+  /* Responsive section spacing */
+  .section-responsive {
+    @apply py-12 sm:py-16 md:py-20 lg:py-24 xl:py-32;
+  }
+  
+  /* Responsive container */
+  .container-responsive {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+  
+  /* Responsive typography */
+  .heading-responsive {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold;
+  }
+  
+  .subheading-responsive {
+    @apply text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-semibold;
+  }
+  
+  .body-responsive {
+    @apply text-sm sm:text-base md:text-lg lg:text-xl;
+  }
+  
+  /* Responsive spacing for different screen sizes */
+  .gap-responsive {
+    @apply gap-4 sm:gap-6 md:gap-8 lg:gap-10 xl:gap-12;
+  }
+  
+  .gap-responsive-sm {
+    @apply gap-2 sm:gap-4 md:gap-6 lg:gap-8;
+  }
+  
+  .gap-responsive-lg {
+    @apply gap-6 sm:gap-8 md:gap-10 lg:gap-12 xl:gap-16;
+  }
+  
+  /* Responsive aspect ratios */
+  .aspect-responsive {
+    @apply aspect-video sm:aspect-square md:aspect-video lg:aspect-square;
+  }
+  
+  /* Responsive positioning */
+  .absolute-responsive {
+    @apply absolute inset-0 sm:inset-4 md:inset-8 lg:inset-12;
+  }
+  
+  /* Responsive shadows */
+  .shadow-responsive {
+    @apply shadow-lg sm:shadow-xl md:shadow-2xl;
+  }
+  
+  /* Responsive borders */
+  .border-responsive {
+    @apply border-2 sm:border-4 md:border-8;
+  }
+  
+  /* Responsive rounded corners */
+  .rounded-responsive {
+    @apply rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl;
+  }
+  
+  /* Responsive opacity */
+  .opacity-responsive {
+    @apply opacity-75 sm:opacity-80 md:opacity-85 lg:opacity-90;
+  }
+  
+  /* Responsive z-index */
+  .z-responsive {
+    @apply z-10 sm:z-20 md:z-30 lg:z-40;
+  }
+  
+  /* Responsive overflow */
+  .overflow-responsive {
+    @apply overflow-hidden sm:overflow-auto md:overflow-visible;
+  }
+  
+  /* Responsive display */
+  .hidden-responsive {
+    @apply hidden sm:block;
+  }
+  
+  .block-responsive {
+    @apply block sm:hidden;
+  }
+  
+  /* Responsive width and height */
+  .w-responsive {
+    @apply w-full sm:w-auto;
+  }
+  
+  .h-responsive {
+    @apply h-auto sm:h-full;
+  }
+  
+  /* Responsive min-height */
+  .min-h-responsive {
+    @apply min-h-screen sm:min-h-screen md:min-h-screen;
+  }
+  
+  /* Responsive max-width */
+  .max-w-responsive {
+    @apply max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl;
+  }
+  
+  /* Responsive position */
+  .relative-responsive {
+    @apply relative sm:relative md:relative lg:relative;
+  }
+  
+  /* Responsive transform */
+  .transform-responsive {
+    @apply transform scale-95 sm:scale-100 md:scale-105 lg:scale-110;
+  }
+  
+  /* Responsive transition */
+  .transition-responsive {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  /* Responsive hover effects */
+  .hover-responsive {
+    @apply hover:scale-105 hover:shadow-lg transition-all duration-300;
+  }
+  
+  /* Responsive focus states */
+  .focus-responsive {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  /* Responsive active states */
+  .active-responsive {
+    @apply active:scale-95 active:shadow-md;
+  }
+  
+  /* Responsive disabled states */
+  .disabled-responsive {
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Responsive loading states */
+  .loading-responsive {
+    @apply animate-pulse bg-gray-200 dark:bg-gray-700;
+  }
+  
+  /* Responsive skeleton loading */
+  .skeleton-responsive {
+    @apply animate-pulse bg-gray-200 dark:bg-gray-700 rounded;
+  }
+  
+  /* Responsive error states */
+  .error-responsive {
+    @apply border-red-500 text-red-600 bg-red-50 dark:bg-red-900/20;
+  }
+  
+  /* Responsive success states */
+  .success-responsive {
+    @apply border-green-500 text-green-600 bg-green-50 dark:bg-green-900/20;
+  }
+  
+  /* Responsive warning states */
+  .warning-responsive {
+    @apply border-yellow-500 text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20;
+  }
+  
+  /* Responsive info states */
+  .info-responsive {
+    @apply border-blue-500 text-blue-600 bg-blue-50 dark:bg-blue-900/20;
+  }
+}
+
+/* 3D Effects and Perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Enhanced 3D Animations */
+@keyframes float-3d {
+  0%, 100% {
+    transform: translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(-20px) translateZ(10px) rotateX(5deg) rotateY(5deg);
+  }
+  50% {
+    transform: translateY(-10px) translateZ(20px) rotateX(0deg) rotateY(10deg);
+  }
+  75% {
+    transform: translateY(-30px) translateZ(10px) rotateX(-5deg) rotateY(5deg);
+  }
+}
+
+@keyframes rotate-3d {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes text-glow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+  }
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    border-color: rgba(59, 130, 246, 0.8);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+  }
+}
+
+/* Utility Classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-3d {
+  animation: float-3d 8s ease-in-out infinite;
+}
+
+.animate-rotate-3d {
+  animation: rotate-3d 20s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.8s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.8s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out;
+}
+
+.animate-text-glow {
+  animation: text-glow 2s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* Glassmorphism Effects */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-xl {
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-animated {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+}
+
+.hover-3d {
+  transition: all 0.3s ease;
+}
+
+.hover-3d:hover {
+  transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Gradients */
+.bg-gradient-radial {
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+}
+
+.bg-gradient-mesh {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+}
+
+.bg-gradient-3d {
+  background: 
+    linear-gradient(45deg, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    linear-gradient(-45deg, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+}
+
+/* Text Selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: white;
+}
+
+/* Focus Styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+}
+
+/* Loading Animation */
+.loading-dots {
+  display: inline-block;
+}
+
+.loading-dots::after {
+  content: '';
+  animation: loading-dots 1.5s infinite;
+}
+
+@keyframes loading-dots {
+  0%, 20% {
+    content: '';
+  }
+  40% {
+    content: '.';
+  }
+  60% {
+    content: '..';
+  }
+  80%, 100% {
+    content: '...';
+  }
+}
+
+/* Custom Button Styles */
+.btn-primary {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105;
+}
+
+.btn-secondary {
+  @apply bg-white/10 backdrop-blur-md text-white px-6 py-3 rounded-full font-medium border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105;
+}
+
+.btn-3d {
+  @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-2xl transition-all duration-500 transform hover:translate-y-[-2px] hover:shadow-blue-500/25;
+}
+
+/* Card Styles */
+.card-glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-all duration-300;
+}
+
+.card-gradient {
+  @apply bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md border border-white/20 rounded-2xl p-6 hover:from-white/20 hover:to-white/10 transition-all duration-300;
+}
+
+.card-3d {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-10 hover:border-white/30 transition-all duration-500 transform-style-preserve-3d;
+}
+
+/* Responsive Typography */
+.text-responsive {
+  @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Properties for Theming */
+:root {
+  --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --secondary-gradient: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+  --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --shadow-3d: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0f0f0f;
+    --text-primary: #ffffff;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #2563eb, #7c3aed);
+}
+
+/* Mobile-specific responsive adjustments */
+@media (max-width: 640px) {
+  .mobile-text-center {
+    text-align: center;
+  }
+  
+  .mobile-full-width {
+    width: 100%;
+  }
+  
+  .mobile-stack {
+    flex-direction: column;
+  }
+  
+  .mobile-padding {
+    padding: 1rem;
+  }
+  
+  .mobile-margin {
+    margin: 1rem;
+  }
+  
+  .mobile-hidden {
+    display: none;
+  }
+  
+  .mobile-block {
+    display: block;
+  }
+  
+  .mobile-flex {
+    display: flex;
+  }
+  
+  .mobile-grid {
+    display: grid;
+  }
+}
+
+/* Tablet-specific responsive adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .tablet-text-center {
+    text-align: center;
+  }
+  
+  .tablet-full-width {
+    width: 100%;
+  }
+  
+  .tablet-stack {
+    flex-direction: column;
+  }
+  
+  .tablet-padding {
+    padding: 1.5rem;
+  }
+  
+  .tablet-margin {
+    margin: 1.5rem;
+  }
+  
+  .tablet-hidden {
+    display: none;
+  }
+  
+  .tablet-block {
+    display: block;
+  }
+  
+  .tablet-flex {
+    display: flex;
+  }
+  
+  .tablet-grid {
+    display: grid;
+  }
+}
+
+/* Desktop-specific responsive adjustments */
+@media (min-width: 1025px) {
+  .desktop-text-center {
+    text-align: center;
+  }
+  
+  .desktop-full-width {
+    width: 100%;
+  }
+  
+  .desktop-stack {
+    flex-direction: column;
+  }
+  
+  .desktop-padding {
+    padding: 2rem;
+  }
+  
+  .desktop-margin {
+    margin: 2rem;
+  }
+  
+  .desktop-hidden {
+    display: none;
+  }
+  
+  .desktop-block {
+    display: block;
+  }
+  
+  .desktop-flex {
+    display: flex;
+  }
+  
+  .desktop-grid {
+    display: grid;
+  }
+}
+
+/* Large screen-specific responsive adjustments */
+@media (min-width: 1536px) {
+  .large-text-center {
+    text-align: center;
+  }
+  
+  .large-full-width {
+    width: 100%;
+  }
+  
+  .large-stack {
+    flex-direction: column;
+  }
+  
+  .large-padding {
+    padding: 3rem;
+  }
+  
+  .large-margin {
+    margin: 3rem;
+  }
+  
+  .large-hidden {
+    display: none;
+  }
+  
+  .large-block {
+    display: block;
+  }
+  
+  .large-flex {
+    display: flex;
+  }
+  
+  .large-grid {
+    display: grid;
+  }
+}
